@@ -5,6 +5,7 @@ import com.baozi.baoziStore.dto.cliente.BuscarClienteDTO;
 import com.baozi.baoziStore.mapper.cliente.BuscarClienteMapper;
 import com.baozi.baoziStore.model.Cliente;
 import com.baozi.baoziStore.service.ClienteService;
+import jakarta.validation.Valid;
 import lombok.RequiredArgsConstructor;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
@@ -18,7 +19,7 @@ public class ClienteController {
     private final ClienteService clienteService;
 
     @PostMapping
-    public ResponseEntity<Void> adicionarCliente(@RequestBody AdicionarClienteDTO adicionarClienteDTO){
+    public ResponseEntity<Void> adicionarCliente(@RequestBody @Valid AdicionarClienteDTO adicionarClienteDTO){
         clienteService.adicionarCliente(adicionarClienteDTO);
         return ResponseEntity.ok().build();
     }
