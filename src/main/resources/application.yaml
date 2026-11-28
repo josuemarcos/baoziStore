@@ -1,3 +1,20 @@
+
+server:
+  port: 8081
 spring:
   application:
     name: baoziStore
+
+  datasource:
+    url: jdbc:mysql://localhost:3306/loja
+    username: root
+    password: root123
+    driver-class-name: com.mysql.cj.jdbc.Driver
+
+  jpa:
+    show-sql: true
+    hibernate:
+      ddl-auto: validate
+    properties:
+      hibernate:
+        format_sql: true
