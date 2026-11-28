@@ -32,4 +32,10 @@ public class ClienteController {
                 .toList();
         return ResponseEntity.ok(clientesDto);
     }
+
+    @GetMapping("/{id}")
+    public ResponseEntity<BuscarClienteDTO>  buscarCliente(@PathVariable long id){
+        Cliente cliente = clienteService.validaClienteSalvo(id);
+        return ResponseEntity.ok(BuscarClienteMapper.clienteToBuscarClienteDTO(cliente));
+    }
 }

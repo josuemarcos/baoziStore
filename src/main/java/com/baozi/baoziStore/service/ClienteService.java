@@ -1,6 +1,7 @@
 package com.baozi.baoziStore.service;
 
 import com.baozi.baoziStore.dto.cliente.AdicionarClienteDTO;
+import com.baozi.baoziStore.exception.RecordNotFoundException;
 import com.baozi.baoziStore.mapper.cliente.AdicionarClienteMapper;
 import com.baozi.baoziStore.model.Cliente;
 import com.baozi.baoziStore.repository.ClienteRepository;
@@ -31,5 +32,10 @@ public class ClienteService {
 
     public void removerCliente(Long id){
         clienteRepository.deleteById(id);
+    }
+
+    public Cliente validaClienteSalvo(Long id){
+        return clienteRepository.findById(id)
+                .orElseThrow( () -> new RecordNotFoundException("Cliente não encontrado!"));
     }
 }
