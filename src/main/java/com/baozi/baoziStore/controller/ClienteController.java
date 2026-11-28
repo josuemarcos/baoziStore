@@ -38,4 +38,12 @@ public class ClienteController {
         Cliente cliente = clienteService.validaClienteSalvo(id);
         return ResponseEntity.ok(BuscarClienteMapper.clienteToBuscarClienteDTO(cliente));
     }
+
+    @DeleteMapping("/{id}")
+    public ResponseEntity<Void> removerCliente(@PathVariable long id){
+        Cliente cliente = clienteService.validaClienteSalvo(id);
+        clienteService.removerCliente(cliente);
+        return ResponseEntity.noContent().build();
+    }
+
 }

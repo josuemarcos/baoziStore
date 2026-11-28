@@ -30,12 +30,12 @@ public class ClienteService {
         return clienteRepository.findById(id);
     }
 
-    public void removerCliente(Long id){
-        clienteRepository.deleteById(id);
+    public void removerCliente(Cliente cliente){
+        clienteRepository.delete(cliente);
     }
 
     public Cliente validaClienteSalvo(Long id){
-        return clienteRepository.findById(id)
+        return buscarClientePorId(id)
                 .orElseThrow( () -> new RecordNotFoundException("Cliente não encontrado!"));
     }
 }
