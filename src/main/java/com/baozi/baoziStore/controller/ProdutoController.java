@@ -34,5 +34,11 @@ public class ProdutoController {
         return ResponseEntity.ok(produtosDTO);
     }
 
+    @GetMapping("/{id}")
+    public ResponseEntity<BuscarProdutoDTO> buscarProduto(@PathVariable Long id) {
+        Produto produto = produtoService.validarProdutoSalvo(id);
+        return ResponseEntity.ok(BuscarProdutoMapper.produtoToBuscarProdutoDTO(produto));
+    }
+
 
 }
