@@ -30,6 +30,10 @@ public class ProdutoService {
         return produtoRepository.findById(id);
     }
 
+    public void removerProduto(Produto produto) {
+        produtoRepository.delete(produto);
+    }
+
     public Produto validarProdutoSalvo(Long id) {
         return buscarProdutoPorId(id)
                 .orElseThrow(() -> new RecordNotFoundException("Produto não encontrado!"));

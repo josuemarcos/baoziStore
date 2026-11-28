@@ -40,5 +40,12 @@ public class ProdutoController {
         return ResponseEntity.ok(BuscarProdutoMapper.produtoToBuscarProdutoDTO(produto));
     }
 
+    @DeleteMapping("/{id}")
+    public ResponseEntity<Void> removerProduto(@PathVariable Long id) {
+        Produto produto = produtoService.validarProdutoSalvo(id);
+        produtoService.removerProduto(produto);
+        return ResponseEntity.noContent().build();
+    }
+
 
 }
