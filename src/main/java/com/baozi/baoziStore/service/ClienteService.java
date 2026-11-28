@@ -7,6 +7,9 @@ import com.baozi.baoziStore.repository.ClienteRepository;
 import lombok.RequiredArgsConstructor;
 import org.springframework.stereotype.Service;
 
+import java.util.List;
+import java.util.Optional;
+
 @Service
 @RequiredArgsConstructor
 public class ClienteService {
@@ -16,5 +19,17 @@ public class ClienteService {
     public void adicionarCliente(AdicionarClienteDTO adicionarClienteDTO){
         Cliente cliente = AdicionarClienteMapper.AdicionarClienteDTOToCliente(adicionarClienteDTO);
         clienteRepository.save(cliente);
+    }
+
+    public List<Cliente> listarClientes(){
+        return clienteRepository.findAll();
+    }
+
+    public Optional<Cliente> buscarClientePorId(Long id){
+        return clienteRepository.findById(id);
+    }
+
+    public void removerCliente(Long id){
+        clienteRepository.deleteById(id);
     }
 }
