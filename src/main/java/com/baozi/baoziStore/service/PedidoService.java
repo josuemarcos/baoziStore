@@ -1,0 +1,29 @@
+package com.baozi.baoziStore.service;
+
+import com.baozi.baoziStore.dto.pedido.CriarPedidoDTO;
+import com.baozi.baoziStore.model.Cliente;
+import com.baozi.baoziStore.model.Pedido;
+import com.baozi.baoziStore.model.Produto;
+import com.baozi.baoziStore.repository.PedidoRepository;
+import lombok.RequiredArgsConstructor;
+import org.springframework.stereotype.Service;
+
+@Service
+@RequiredArgsConstructor
+public class PedidoService {
+    private final PedidoRepository pedidoRepository;
+    private final ClienteService clienteService;
+    private final ProdutoService produtoService;
+
+    public void criarPedido(CriarPedidoDTO criarPedidoDTO){
+        Cliente cliente = clienteService.validaClienteSalvo(criarPedidoDTO.clienteId());
+        Produto produto = produtoService.validarProdutoSalvo(criarPedidoDTO.produtoId());
+        Pedido pedido = new Pedido();
+        pedido.setCliente(cliente);
+        pedido.setProduto(produto);
+        pedido.setQuantidade(criarPedidoDTO.quantidade());
+        pedidoRepository.save(pedido);
+    }
+
+
+}
