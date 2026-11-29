@@ -1,13 +1,15 @@
 package com.baozi.baoziStore.controller;
 
+import com.baozi.baoziStore.dto.pedido.BuscarPedidoDTO;
 import com.baozi.baoziStore.dto.pedido.CriarPedidoDTO;
+import com.baozi.baoziStore.mapper.pedido.BuscarPedidoMapper;
+import com.baozi.baoziStore.model.Pedido;
 import com.baozi.baoziStore.service.PedidoService;
 import lombok.RequiredArgsConstructor;
 import org.springframework.http.ResponseEntity;
-import org.springframework.web.bind.annotation.PostMapping;
-import org.springframework.web.bind.annotation.RequestBody;
-import org.springframework.web.bind.annotation.RequestMapping;
-import org.springframework.web.bind.annotation.RestController;
+import org.springframework.web.bind.annotation.*;
+
+import java.util.List;
 
 @RestController
 @RequiredArgsConstructor
@@ -19,5 +21,15 @@ public class PedidoController {
     public ResponseEntity<Void> criarPedido(@RequestBody CriarPedidoDTO criarPedidoDTO){
         pedidoService.criarPedido(criarPedidoDTO);
         return ResponseEntity.ok().build();
+    }
+
+    @GetMapping
+    public ResponseEntity<List<BuscarPedidoDTO>> listarPedidos(){
+        List<Pedido> pedidos = pedidoService.listarPedidos();
+        List<BuscarPedidoDTO> pedidosDTO = pedidos
+                .stream()
+                .map(BuscarPedidoMapper::PedidoToBuscarPedidoDTO)
+                .toList();
+        return ResponseEntity.ok(pedidosDTO);
     }
 }

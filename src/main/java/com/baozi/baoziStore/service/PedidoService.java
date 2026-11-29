@@ -8,6 +8,8 @@ import com.baozi.baoziStore.repository.PedidoRepository;
 import lombok.RequiredArgsConstructor;
 import org.springframework.stereotype.Service;
 
+import java.util.List;
+
 @Service
 @RequiredArgsConstructor
 public class PedidoService {
@@ -23,6 +25,10 @@ public class PedidoService {
         pedido.setProduto(produto);
         pedido.setQuantidade(criarPedidoDTO.quantidade());
         pedidoRepository.save(pedido);
+    }
+
+    public List<Pedido> listarPedidos(){
+        return pedidoRepository.findAll();
     }
 
 
