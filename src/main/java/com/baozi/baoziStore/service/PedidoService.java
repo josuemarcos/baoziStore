@@ -1,6 +1,7 @@
 package com.baozi.baoziStore.service;
 
 import com.baozi.baoziStore.dto.pedido.CriarPedidoDTO;
+import com.baozi.baoziStore.exception.RecordNotFoundException;
 import com.baozi.baoziStore.model.Cliente;
 import com.baozi.baoziStore.model.Pedido;
 import com.baozi.baoziStore.model.Produto;
@@ -9,6 +10,7 @@ import lombok.RequiredArgsConstructor;
 import org.springframework.stereotype.Service;
 
 import java.util.List;
+import java.util.Optional;
 
 @Service
 @RequiredArgsConstructor
@@ -29,6 +31,15 @@ public class PedidoService {
 
     public List<Pedido> listarPedidos(){
         return pedidoRepository.findAll();
+    }
+
+    public Optional<Pedido> buscarPedidoPorId(Long id){
+        return pedidoRepository.findById(id);
+    }
+
+    public Pedido validaPedidoSalvo(Long id){
+        return buscarPedidoPorId(id)
+                .orElseThrow(() -> new RecordNotFoundException("Pedido não encontrado!"));
     }
 
 

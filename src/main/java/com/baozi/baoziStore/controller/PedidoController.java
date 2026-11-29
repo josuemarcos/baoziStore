@@ -32,4 +32,10 @@ public class PedidoController {
                 .toList();
         return ResponseEntity.ok(pedidosDTO);
     }
+
+    @GetMapping("/{id}")
+    public ResponseEntity<Pedido> buscarPedidoPorId(@PathVariable Long id){
+        Pedido pedido = pedidoService.validaPedidoSalvo(id);
+        return ResponseEntity.ok(pedido);
+    }
 }
