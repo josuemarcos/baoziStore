@@ -42,5 +42,10 @@ public class PedidoService {
                 .orElseThrow(() -> new RecordNotFoundException("Pedido não encontrado!"));
     }
 
+    public void removerPedido(Long id){
+        Pedido pedido = validaPedidoSalvo(id);
+        pedidoRepository.delete(pedido);
+    }
+
 
 }

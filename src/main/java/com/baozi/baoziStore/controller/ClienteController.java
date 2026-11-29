@@ -42,8 +42,7 @@ public class ClienteController {
 
     @DeleteMapping("/{id}")
     public ResponseEntity<Void> removerCliente(@PathVariable long id){
-        Cliente cliente = clienteService.validaClienteSalvo(id);
-        clienteService.removerCliente(cliente);
+        clienteService.removerCliente(id);
         return ResponseEntity.noContent().build();
     }
 

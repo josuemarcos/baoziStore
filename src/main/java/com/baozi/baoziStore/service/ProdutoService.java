@@ -30,7 +30,8 @@ public class ProdutoService {
         return produtoRepository.findById(id);
     }
 
-    public void removerProduto(Produto produto) {
+    public void removerProduto(Long id) {
+        Produto produto = validarProdutoSalvo(id);
         produtoRepository.delete(produto);
     }
 

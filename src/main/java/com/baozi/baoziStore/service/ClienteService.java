@@ -30,7 +30,8 @@ public class ClienteService {
         return clienteRepository.findById(id);
     }
 
-    public void removerCliente(Cliente cliente){
+    public void removerCliente(Long id){
+        Cliente cliente = validaClienteSalvo(id);
         clienteRepository.delete(cliente);
     }
 

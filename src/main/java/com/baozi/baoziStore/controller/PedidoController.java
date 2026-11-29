@@ -38,4 +38,10 @@ public class PedidoController {
         Pedido pedido = pedidoService.validaPedidoSalvo(id);
         return ResponseEntity.ok(pedido);
     }
+
+    @DeleteMapping("/{id}")
+    public ResponseEntity<Void> deletarPedidoPorId(@PathVariable Long id){
+        pedidoService.removerPedido(id);
+        return ResponseEntity.noContent().build();
+    }
 }
